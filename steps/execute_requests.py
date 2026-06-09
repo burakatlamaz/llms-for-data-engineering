@@ -1,4 +1,3 @@
-# Please add your secret username in line 20. Besides that, do not modify this script!
 import argparse
 import dataclasses
 import functools
@@ -45,6 +44,9 @@ if __name__ == '__main__':
         help="name of the experiment"
     )
     args = parser.parse_args()
+
+    if not USER:
+        raise SystemExit("Set AIDM_PROXY_USER before executing API requests.")
 
     # create cache directory
     CACHE_PATH.mkdir(parents=True, exist_ok=True)
